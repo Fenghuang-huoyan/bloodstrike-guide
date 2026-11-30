@@ -1,6 +1,10 @@
 ---
 import { monetizationConfig } from '@site/monetization.config';
 
+interface Props {
+  placement?: string;
+}
+const { placement = 'codes_topup_widget' } = Astro.props;
 const affUrl = monetizationConfig.lootbarAffiliateUrl.trim();
 const isAffiliate = affUrl.length > 0;
 const primaryHref = isAffiliate ? affUrl : monetizationConfig.officialSiteUrl;
@@ -43,7 +47,7 @@ const primaryHref = isAffiliate ? affUrl : monetizationConfig.officialSiteUrl;
 
   <div class="topup-actions">
     {isAffiliate ? (
-      <a class="topup-btn primary" href={primaryHref} target="_blank" rel="sponsored noopener" data-aff-partner="lootbar" data-aff-placement="gold_topup_widget">
+      <a class="topup-btn primary" href={primaryHref} target="_blank" rel="sponsored noopener" data-aff-partner="lootbar" data-aff-placement={placement}>
         <span>Compare Blood Strike Gold Bundles on LootBar</span>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
       </a>

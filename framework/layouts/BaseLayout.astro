@@ -47,6 +47,7 @@ const ogImage = new URL(siteConfig.art.ogImage, siteConfig.url).href;
         <script is:inline define:vars={{ gaId }}>
           window.dataLayer = window.dataLayer || [];
           function gtag(){window.dataLayer.push(arguments);}
+          window.gtag = gtag;
           gtag('js', new Date());
           gtag('config', gaId);
         </script>
@@ -72,7 +73,7 @@ const ogImage = new URL(siteConfig.art.ogImage, siteConfig.url).href;
           window.gtag('event', 'affiliate_click', {
             partner,
             game: 'blood-strike',
-            placement: a.getAttribute('data-aff-placement') || window.location.pathname,
+            placement: a.getAttribute('data-aff-placement') || 'inline_link',
             link_url: href,
           });
         }
