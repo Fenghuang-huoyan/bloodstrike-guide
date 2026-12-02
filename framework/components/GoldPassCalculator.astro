@@ -40,8 +40,8 @@ const affUrl = monetizationConfig.lootbarAffiliateUrl.trim();
       </select>
     </label>
     <label class="calc-field" for="bs-extra-spend">
-      <span>Extra Shop Spend / Season (Gold)</span>
-      <input id="bs-extra-spend" type="number" inputmode="numeric" min="0" max="10000" step="10" value="0" />
+      <span>One-Time Collab / Valor Budget (Gold)</span>
+      <input id="bs-extra-spend" type="number" inputmode="numeric" min="0" max="50000" step="10" value="0" />
     </label>
   </div>
 
@@ -104,7 +104,7 @@ const affUrl = monetizationConfig.lootbarAffiliateUrl.trim();
       const extra = Math.min(100000, Math.max(0, parseInt(extraInput.value || '0', 10) || 0));
 
       const firstPassShortfall = Math.max(0, PASS_REFUND - start);
-      const totalExtra = extra * seasons;
+      const totalExtra = extra;
       const leftoverAfterFirst = Math.max(0, start - PASS_REFUND);
       const netNeeded = firstPassShortfall + Math.max(0, totalExtra - leftoverAfterFirst);
       const totalRefunded = PASS_REFUND * seasons;

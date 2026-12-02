@@ -39,8 +39,9 @@ const art = {
 };
 
 const guideArt: Record<string, string> = {
+  'tokyo-ghoul-collab': art.emblem,
   codes: art.capsule,
-  'top-up': art.emblem,
+  'top-up': art.heavy,
   strikers: art.lineup,
   weapons: art.corridor,
   'beginner-guide': art.street,
@@ -51,46 +52,46 @@ const guideArt: Record<string, string> = {
 
 const doors = [
   {
-    href: '/codes',
+    href: '/tokyo-ghoul-collab',
     num: '01',
+    title: 'Tokyo Ghoul Collab Hub',
+    text: 'Dec 4–31 Ken Kaneki & Touka Valor I/II schedule, free mission skins, December Eternal reruns, and Gold budget planner.',
+    image: art.emblem,
+  },
+  {
+    href: '/codes',
+    num: '02',
     title: 'Codes & Gold Planner',
-    text: 'December 2026 Tokyo Ghoul Collab (12/04–12/31), free reward schedule, and the 520 Gold Strike Pass calculator.',
+    text: 'Verified December 2026 redeem code status, Dark Matter Cabinet free Eternal Thompson, and the 520 Gold refund calculator.',
     image: art.capsule,
   },
   {
+    href: '/top-up',
+    num: '03',
+    title: 'UID Gold Top-Up Safety',
+    text: 'Numeric UID recharge rules, chargeback risk prevention, and regional checkout comparison.',
+    image: art.heavy,
+  },
+  {
     href: '/strikers',
-    num: '02',
+    num: '04',
     title: 'Strikers',
-    text: 'Active and passive operator kits including VOX abilities from official patch notes.',
+    text: 'How active and passive Striker kits work, verified VOX ability tuning, and which operators receive December collab skins.',
     image: art.lineup,
   },
   {
     href: '/weapons',
-    num: '03',
-    title: 'Weapons',
-    text: 'Weapon loadouts plus verified reload and damage adjustments from recent NetEase balance updates.',
+    num: '05',
+    title: 'Weapons & SCAR Lv.100',
+    text: 'SCAR 50-Round High-Velocity Mag unlock plus verified weapon balance updates.',
     image: art.corridor,
   },
   {
-    href: '/beginner-guide',
-    num: '04',
-    title: 'First Match',
-    text: 'PC setup, New Player Academy, and core drop mechanics for your opening matches.',
-    image: art.street,
-  },
-  {
     href: '/modes',
-    num: '05',
-    title: 'Game Modes',
-    text: 'Battle Royale, Squad Fight, Hot Zone, and active seasonal playlists.',
-    image: art.glide,
-  },
-  {
-    href: '/faq',
     num: '06',
-    title: 'FAQ & Specs',
-    text: 'Free-to-play details, cross-play, controller support, and PC system requirements.',
-    image: art.emblem,
+    title: 'Blood Tide & Modes',
+    text: 'Dec 8 4-player co-op Zombie PvE (Weeping River Town), Battle Royale, Squad Fight, and Hot Zone.',
+    image: art.glide,
   },
 ];
 
@@ -140,9 +141,9 @@ const stills = [
             The client is ahead of any static page. Where a number is missing, the page says so.
           </p>
           <div class="cta-row">
-            <a class="btn" href="/codes">Codes</a>
-            <a class="btn ghost" href="/beginner-guide">First match</a>
-            <a class="btn ghost" href={siteConfig.steamUrl}>View on Steam</a>
+            <a class="btn" href="/tokyo-ghoul-collab">Tokyo Ghoul Collab</a>
+            <a class="btn ghost" href="/codes">Codes &amp; 520g Pass</a>
+            <a class="btn ghost" href="/top-up">UID Top-Up Guide</a>
           </div>
           <p class="version-note">{siteConfig.version.detail}</p>
         </div>
