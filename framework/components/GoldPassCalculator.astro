@@ -13,8 +13,8 @@ const affUrl = monetizationConfig.lootbarAffiliateUrl.trim();
         Interactive Season Planner
       </span>
       <div class="calc-presets" role="group" aria-label="Quick Gold balance presets">
-        <button type="button" class="preset-chip" data-gold-preset="0">0g Fresh</button>
-        <button type="button" class="preset-chip is-active" data-gold-preset="520">520g (1 Pass)</button>
+        <button type="button" class="preset-chip is-active" data-gold-preset="0">0g Fresh</button>
+        <button type="button" class="preset-chip" data-gold-preset="520">520g (1 Pass)</button>
         <button type="button" class="preset-chip" data-gold-preset="1040">1,040g</button>
         <button type="button" class="preset-chip" data-gold-preset="2180">2,180g</button>
       </div>
@@ -28,7 +28,7 @@ const affUrl = monetizationConfig.lootbarAffiliateUrl.trim();
   <div class="calc-grid">
     <label class="calc-field" for="bs-starting-gold">
       <span>Starting Gold Balance</span>
-      <input id="bs-starting-gold" type="number" inputmode="numeric" min="0" max="50000" step="10" value="520" />
+      <input id="bs-starting-gold" type="number" inputmode="numeric" min="0" max="50000" step="10" value="0" />
     </label>
     <label class="calc-field" for="bs-seasons">
       <span>Planned Seasons Completed</span>
@@ -46,22 +46,22 @@ const affUrl = monetizationConfig.lootbarAffiliateUrl.trim();
   </div>
 
   <div class="calc-result" id="bs-calc-result" role="status" aria-live="polite" aria-atomic="true">
-    <div class="res-stat status-ok" id="bs-status-box">
+    <div class="res-stat status-warn" id="bs-status-box">
       <span class="res-label">Pass Unlock Status</span>
-      <strong id="bs-unlock-status">Self-Sustaining (520+ Gold)</strong>
+      <strong id="bs-unlock-status">Top-Up Needed (+520 Gold)</strong>
     </div>
     <div class="res-stat">
       <span class="res-label">Cumulative Gold Refunded</span>
       <strong id="bs-total-refund">1,560 Gold</strong>
     </div>
-    <div class="res-stat" id="bs-needed-box">
+    <div class="res-stat status-warn" id="bs-needed-box">
       <span class="res-label">Additional Top-Up Needed</span>
-      <strong id="bs-gold-needed">0 Gold</strong>
+      <strong id="bs-gold-needed">520 Gold</strong>
     </div>
   </div>
 
   {affUrl && (
-    <div id="bs-calc-cta" style="display:none; margin-top:0.85rem;">
+    <div id="bs-calc-cta" style="display:block; margin-top:0.85rem;">
       <a
         href={affUrl}
         target="_blank"
@@ -70,7 +70,7 @@ const affUrl = monetizationConfig.lootbarAffiliateUrl.trim();
         data-aff-placement="calculator_shortfall"
         style="display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; width:100%; min-height:44px; padding:0.6rem 1rem; border-radius:9px; background:#e11d48; color:#fff; font-weight:700; font-size:0.88rem; text-decoration:none; border:1px solid #f43f5e;"
       >
-        <span id="bs-calc-cta-label">Top Up Missing Gold on LootBar (UID Only) →</span>
+        <span id="bs-calc-cta-label">Top Up 520+ Gold via UID on LootBar →</span>
       </a>
     </div>
   )}
