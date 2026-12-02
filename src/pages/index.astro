@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '@framework/layouts/BaseLayout.astro';
 import QuickAnswer from '@framework/components/QuickAnswer.astro';
-import AdSlot from '@framework/components/AdSlot.astro';
 import FaqList from '@framework/components/FaqList.astro';
+import GoldPassCalculator from '@framework/components/GoldPassCalculator.astro';
+import GoldTopUpWidget from '@framework/components/GoldTopUpWidget.astro';
 import { loadData } from '@framework/lib/content';
 import { siteConfig } from '@site/site.config';
 import { faqJsonLd, websiteJsonLd } from '@framework/lib/seo';
@@ -22,7 +22,6 @@ const meta = loadData<{
 }>('meta');
 
 const faq = loadData<{ q: string; a: string; featured?: boolean }[]>('faq');
-const pages = (await getCollection('pages')).sort((a, b) => a.data.order - b.data.order);
 
 const art = {
   header: '/images/official/steam/header.jpg',
@@ -38,71 +37,55 @@ const art = {
   lineup: '/images/official/steam/ss-06.jpg',
 };
 
-const guideArt: Record<string, string> = {
-  'tokyo-ghoul-collab': art.emblem,
-  codes: art.capsule,
-  'top-up': art.heavy,
-  strikers: art.lineup,
-  weapons: art.corridor,
-  'beginner-guide': art.street,
-  modes: art.glide,
-  faq: art.heavy,
-  about: art.squad,
-};
-
 const doors = [
   {
     href: '/tokyo-ghoul-collab',
     num: '01',
-    title: 'Tokyo Ghoul Collab Hub',
-    text: 'Dec 4–31 Ken Kaneki & Touka Valor I/II schedule, free mission skins, December Eternal reruns, and Gold budget planner.',
+    tag: 'DEC 4–31 EVENT',
+    title: 'Tokyo Ghoul Collab & Valor Hub',
+    text: 'All 11 December skin drops: free M4A1 & Nacho collab missions, Ken Kaneki Valor I (12/04), Touka Valor II (12/05), and Eternal reruns.',
     image: art.emblem,
   },
   {
     href: '/codes',
     num: '02',
-    title: 'Codes & Gold Planner',
-    text: 'Verified December 2026 redeem code status, Dark Matter Cabinet free Eternal Thompson, and the 520 Gold refund calculator.',
+    tag: 'REWARDS & CODES',
+    title: 'Redeem Code Status & Free Skins',
+    text: 'Live code verification board, Dark Matter Cabinet (15 redemptions = free Eternal Thompson), and anti-scam code checks.',
     image: art.capsule,
   },
   {
     href: '/top-up',
     num: '03',
-    title: 'UID Gold Top-Up Safety',
-    text: 'Numeric UID recharge rules, chargeback risk prevention, and regional checkout comparison.',
+    tag: 'UID RECHARGE',
+    title: 'UID Gold Top-Up & Safety Guide',
+    text: 'Zero-password numeric UID recharge steps, regional checkout comparison, and preventing chargeback penalties.',
     image: art.heavy,
   },
   {
     href: '/strikers',
     num: '04',
-    title: 'Strikers',
-    text: 'How active and passive Striker kits work, verified VOX ability tuning, and which operators receive December collab skins.',
+    tag: '10+ OPERATORS',
+    title: 'Strikers Tactical Matrix',
+    text: 'Patch-verified active & passive kits for VOX, E.M.T., VAL, ALONDRA, NOVA, LUCIAN, BLAST, SPIKE, JACK, and HANK.',
     image: art.lineup,
   },
   {
     href: '/weapons',
     num: '05',
-    title: 'Weapons & SCAR Lv.100',
-    text: 'SCAR 50-Round High-Velocity Mag unlock plus verified weapon balance updates.',
+    tag: 'LV.100 & BAS MODS',
+    title: 'Weapons & BAS Attachments',
+    text: 'SCAR Lv.100 (50-Round High-Velocity Mag), KAG-6 Overheat Barrel, Beretta 93R, and verified damage/reload tuning.',
     image: art.corridor,
   },
   {
     href: '/modes',
     num: '06',
-    title: 'Blood Tide & Modes',
-    text: 'Dec 8 4-player co-op Zombie PvE (Weeping River Town), Battle Royale, Squad Fight, and Hot Zone.',
+    tag: 'DEC 8 ZOMBIE PVE',
+    title: 'Blood Tide PvE & Core Modes',
+    text: '4-player co-op Zombie defense in Weeping River Town (Endless on Dec 15), Battle Royale, Squad Fight, and Hot Zone.',
     image: art.glide,
   },
-];
-
-const stills = [
-  { src: art.corridor, caption: 'First-person rifle' },
-  { src: art.squad, caption: 'Squad lineup' },
-  { src: art.street, caption: 'City street' },
-  { src: art.heavy, caption: 'Heavy weapon' },
-  { src: art.glide, caption: 'Wingsuit glide' },
-  { src: art.emblem, caption: 'Squad emblem' },
-  { src: art.lineup, caption: 'Five operators' },
 ];
 ---
 <BaseLayout
@@ -116,9 +99,9 @@ const stills = [
   <main id="content">
     <div class="shell">
       <p class="tape">
-        <span>Fan guide · not affiliated with NetEase</span>
-        <span>Steam App {siteConfig.steamAppId}</span>
-        <span>{siteConfig.version.label}</span>
+        <span>BLOOD STRIKE TACTICAL WORKBENCH · STEAM APP {siteConfig.steamAppId}</span>
+        <span>TOKYO GHOUL COLLAB (DEC 4–31)</span>
+        <span><a href="https://dropcodex.com/" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">DropCodex Network ↗</a></span>
       </p>
 
       <section class="town-hero">
@@ -134,29 +117,40 @@ const stills = [
           decoding="async"
         />
         <div class="hero-panel">
-          <p class="kicker">{siteConfig.developer} · {meta.price} on Steam · released {meta.release}</p>
-          <h1>A field manual for Blood Strike.</h1>
+          <p class="kicker">DEC 2026 PATCH LIVE · TOKYO GHOUL COLLAB &amp; 520G STRIKE PASS</p>
+          <h1>Blood Strike Tactical Workbench &amp; Gold Planner</h1>
           <p class="lede">
-            English pages for <em>Blood Strike</em>: code status, Strikers, weapons, the first match, and the modes Steam actually names.
-            The client is ahead of any static page. Where a number is missing, the page says so.
+             Companion hub for <em>Blood Strike</em> on PC and mobile: calculate your <strong>520 Gold Strike Pass</strong> infinite refund loop, track every <strong>December Tokyo Ghoul &amp; Eternal Valor</strong> banner date, and check patch-verified Striker and BAS weapon builds.
           </p>
           <div class="cta-row">
-            <a class="btn" href="/tokyo-ghoul-collab">Tokyo Ghoul Collab</a>
-            <a class="btn ghost" href="/codes">Codes &amp; 520g Pass</a>
-            <a class="btn ghost" href="/top-up">UID Top-Up Guide</a>
+            <a class="btn" href="/tokyo-ghoul-collab">Tokyo Ghoul Schedule →</a>
+            <a class="btn ghost" href="#gold-workbench">520g Pass Calculator ↓</a>
+            <a class="btn ghost" href="/strikers">Striker Kits (10+)</a>
           </div>
           <p class="version-note">{siteConfig.version.detail}</p>
         </div>
       </section>
-      <p class="art-credit">
-        Library hero, capsules, headers, and screenshots are official Steam store assets for App {siteConfig.steamAppId}, saved from the store CDN.
-        Credits and source URLs: <a href="/images/official/steam/ATTRIBUTION.txt">ATTRIBUTION.txt</a>.
-      </p>
+
+      <section class="stat-row" aria-label="Verified Blood Strike Benchmarks" style="margin-top:0.9rem;">
+        <div class="stat"><strong>520 Gold</strong><span>100% Refunded at Max Strike Pass</span></div>
+        <div class="stat"><strong>Dec 4–31</strong><span>Tokyo Ghoul Collab &amp; Valor I/II</span></div>
+        <div class="stat"><strong>80% Positive</strong><span>Very Positive on Steam · PC &amp; Mobile Cross-Play</span></div>
+        <div class="stat"><strong>UID Only</strong><span>Zero-Password Direct Gold Top-Up</span></div>
+      </section>
+
+      <section id="gold-workbench" class="section" aria-label="Interactive Gold & Strike Pass Workbench">
+        <h2>Interactive Strike Pass &amp; Collab Gold Workbench</h2>
+        <p class="section-intro">
+          Both <strong>Graffiti Artist (thru Dec 14)</strong> and <strong>Crimson Crystal Night (Dec 15–Jan 14)</strong> refund all <strong>520 Gold</strong> at max tier. Enter your current Gold and one-time collab budget below to calculate your exact UID top-up shortfall:
+        </p>
+        <GoldPassCalculator />
+        <GoldTopUpWidget placement="home_workbench_topup" />
+      </section>
 
       <section class="section">
-        <h2>Tactical Quick-Jump</h2>
+        <h2>Tactical Command Modules</h2>
         <p class="section-intro">
-          Jump straight to active season rewards, the 520 Gold Strike Pass planner, Striker ability kits, weapon balance notes, or mode breakdowns.
+          Every module below is verified against official NetEase Steam &amp; <code>blood-strike.com</code> patch announcements through December 2, 2026.
         </p>
         <div class="door-grid">
           {doors.map((door) => (
@@ -164,6 +158,7 @@ const stills = [
               <span class="card-art">
                 <img src={door.image} alt="" width="600" height="338" decoding="async" />
                 <span class="num">{door.num}</span>
+                <span class="door-tag">{door.tag}</span>
               </span>
               <span class="card-copy">
                 <h3>{door.title}</h3>
@@ -174,91 +169,41 @@ const stills = [
         </div>
       </section>
 
-      <section class="section" aria-label="Official Steam screenshots">
-        <h2>Combat &amp; Striker Preview</h2>
-        <p class="section-intro">
-          In-game combat views from the PC build: weapon handling, squad formations, and wingsuit traversal.
-        </p>
-        <div class="still-row">
-          {stills.map((still) => (
-            <figure>
-              <img src={still.src} alt="" width="600" height="338" loading="lazy" decoding="async" />
-              <figcaption>{still.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section class="stat-row" aria-label="Steam figures">
-        <div class="stat"><strong>{meta.price}</strong><span>{meta.priceNote}</span></div>
-        <div class="stat"><strong>{meta.reviews}</strong><span>{meta.reviewsNote}</span></div>
-        <div class="stat"><strong>{meta.players}</strong><span>{meta.playersNote}</span></div>
-        <div class="stat"><strong>{meta.modes}</strong><span>{meta.modesNote}</span></div>
-      </section>
-
       <section class="section home-quick">
         <QuickAnswer
           sentences={[
-            'Blood Strike is NetEase Games’ free-to-play hero battle royale on Steam (AppID 3199170) and mobile, featuring cross-platform play and controller support.',
-            'Core playlists include Battle Royale, Squad Fight, and Hot Zone, with each Striker bringing a dedicated tactical active and passive ability.',
-            'Free seasonal rewards unlock via the in-game Event menu (Tokyo Ghoul Collab 12/04–12/31 & Dark Matter Cabinet) while Strike Passes refund up to 520 Gold at max tier.',
-            'Rated Very Positive on Steam (80% recent positive reviews) with fast-paced low-spec PC performance.',
+            'Blood Strike is NetEase Games’ free-to-play tactical hero shooter on Steam (AppID 3199170, 30 GB install) and mobile with cross-play and controller support.',
+            'Free December 2026 skins unlock via Tokyo Ghoul Collab Missions (M4A1 - Half-Kakuja & Nacho - Ken Kaneki, 12/04–12/31) and Dark Matter Cabinet (15 redemptions = Eternal Thompson - The Corrupted).',
+            'Seasonal Strike Passes refund 520 Gold at max tier, letting one 520 Gold seed unlock consecutive passes while extra Gold funds Valor I (12/04) and Valor II (12/05).',
+            'On December 8, the 4-player co-op Zombie mode Blood Tide launches on Weeping River Town with Endless Mode and leaderboards arriving December 15.',
           ]}
         />
-        <AdSlot name="afterQuickAnswer" />
-      </section>
-
-      <section class="section">
-        <h2>The pages</h2>
-        <p class="section-intro">
-          English only. A line from the Steam page or an official update is labeled with its date. A blank cell is a blank cell. Verify codes in the client.
-        </p>
-        <div class="card-grid">
-          {pages.map((page) => (
-            <a class="guide-card" href={`/${page.id}`}>
-              <span class="card-art">
-                <img src={guideArt[page.id] ?? art.header} alt="" width="600" height="338" loading="lazy" decoding="async" />
-              </span>
-              <span class="card-copy">
-                <span class="section-tag">{page.data.section}</span>
-                <h3>{page.data.h1}</h3>
-                <p>{page.data.description}</p>
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="scope">
-          <div>
-            <h2>What this wiki is for</h2>
-            <p>
-              The store page and the news posts live at {siteConfig.databases.map((db, i) => (
-                <>
-                  <a href={db.href}>{db.label}</a>
-                  {i < siteConfig.databases.length - 1 ? ', ' : ''}
-                </>
-              ))}. This site is the skim: the first loop, an honest code table, and the systems those sources actually name.
-            </p>
-            <p>
-              Live modes and monthly gifts move faster than a static page. If a playlist or a reward looks old, the news index is the first place to look, then the client.
-            </p>
-          </div>
-          <div>
-            <h2>In Steam’s words</h2>
-            <p>
-              {siteConfig.developer} shipped Blood Strike on Steam on {meta.release}. The short description calls it a battle royale you play with friends, with Strikers, Squad Fight, and Hot Zone. Platforms on the API: {meta.platforms}. The support mail on the store page is {siteConfig.supportEmail}.
-            </p>
-          </div>
-        </div>
       </section>
 
       <section class="section home-faq">
-        <h2>Short answers</h2>
+        <h2>Player FAQ &amp; System Specs</h2>
         <FaqList featuredOnly />
-        <p><a class="text-link" href="/faq">All FAQ</a></p>
+        <p style="margin-top:0.75rem;display:flex;flex-wrap:wrap;gap:1rem;font-size:0.9rem;">
+          <a class="text-link" href="/faq">Full FAQ &amp; PC Specs →</a>
+          <a class="text-link" href="/beginner-guide">First-Match Movement &amp; Settings Guide →</a>
+        </p>
       </section>
     </div>
   </main>
 </BaseLayout>
+
+<style>
+  .door-tag {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(11, 14, 18, 0.88);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #fda4af;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+</style>

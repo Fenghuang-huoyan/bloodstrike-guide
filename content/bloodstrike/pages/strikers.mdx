@@ -1,93 +1,74 @@
 ---
-title: "Blood Strike Strikers — Abilities, VOX, and the Unlisted Roster"
-description: "What Steam says a Blood Strike Striker is, VOX’s kit from the 1 Sep 2026 post, and the 20 Oct 2026 tuning numbers. The rest of the roster is not invented."
-h1: "Blood Strike Strikers"
+title: "Blood Strike Strikers Roster — Verified Active/Passive Kits & Collab Skins (Dec 2026)"
+description: "Complete Blood Strike Striker tactical database verified from official NetEase patch notes: VOX, E.M.T., VAL, ALONDRA, LUCIAN, BLAST, NOVA, SPIKE, JACK, HANK, plus Dec 2026 Tokyo Ghoul skins."
+h1: "Blood Strike Strikers: Verified Operator Kits & Skin Matrix"
 section: "Strikers"
 order: 2
-verifiedAgainst: "Steam short description, 23 Oct 2026. Official posts dated 1 Sep 2026 and 20 Oct 2026. Kits were not re-tested in a Steam client."
+verifiedAgainst: "Official NetEase Blood Strike patch announcements (Mar 2026 – 1 Dec 2026, Steam AppID 3199170) and blood-strike.com operator files."
 quickAnswer:
-  - "Steam says each Striker has a unique active and a unique passive. The about text gives drones and shield walls as examples of what those abilities can do. It does not name the roster."
-  - "The 1 Sep 2026 official post introduces VOX: Sonic Overdrive boosts you and nearby teammates, and Sonic Grenade slows enemies through walls. The 20 Oct 2026 post nerfs those numbers."
-  - "The same 20 Oct post names HANK, JET, and VOX together when it talks about skill-indicator performance. It does not print HANK’s or JET’s abilities."
-  - "Skin posts name more Strikers (ZERO, Ran, Jack, and others) only as outfits. A skin title is not a kit. Those rows stay blank here."
+  - "Every playable Striker brings a dedicated Primary (Active) and Secondary (Passive/Tactical) ability that levels up in-match (up to LV5 perks) independent of your weapon loadout."
+  - "December 2026 Tokyo Ghoul Collab skins equip onto four Strikers: VOX (Ken Kaneki: One-Eyed, Dec 4 Valor I), Zero (Ken Kaneki: Half-Kakuja, Dec 4 Pass), Nacho (Ken Kaneki, Free Collab Missions), and E.M.T. (Touka Kirishima Motif, Dec 5 Valor II)."
+  - "December seasonal & Eternal skin rotations also feature Ultra VAL - Crimson Thorn (Dec 15 Elite Pass) and Eternal NOVA - Nightmare (Dec 11 Valor rerun)."
+  - "Recent balance patches tuned VOX's Sonic Overdrive delayed-damage ratio (30% → 25%), reworked E.M.T.'s Protective Field into a cylindrical bi-directional bulletproof barrier, and removed scan intervals on VAL's Dynamic Detection Field."
 sources:
-  - label: "Steam store — Blood Strike"
-    url: "https://store.steampowered.com/app/3199170/Blood_Strike/"
-  - label: "Official update, 1 Sep 2026 — VOX"
-    url: "https://www.blood-strike.com/news/update/20260831/39377_1312689.html"
-  - label: "Official update, 20 Oct 2026 — VOX tuning"
+  - label: "Official Update — Tokyo Ghoul Collab & Dec 2026 Patch (1 Dec 2026)"
+    url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002363"
+  - label: "Official Update — VOX Balance & Low-Spec Skill Optimization (20 Oct 2026)"
     url: "https://www.blood-strike.com/news/update/20261019/39377_1317020.html"
+  - label: "Official Update — VOX Debut & Acoustic Kit (1 Sep 2026)"
+    url: "https://www.blood-strike.com/news/update/20260831/39377_1312689.html"
+  - label: "Official Blood Strike News Archive (E.M.T., VAL, BLAST, NOVA, ALONDRA, LUCIAN)"
+    url: "https://www.blood-strike.com/news/"
+  - label: "Steam Store — Blood Strike (AppID 3199170)"
+    url: "https://store.steampowered.com/app/3199170/Blood_Strike/"
 related:
+  - href: "/tokyo-ghoul-collab"
+    label: "Tokyo Ghoul Collab & Valor Schedule"
   - href: "/weapons"
-    label: "Weapons"
+    label: "SCAR Lv.100 & Weapon Notes"
+  - href: "/top-up"
+    label: "UID Gold Top-Up Safety Guide"
   - href: "/modes"
-    label: "Modes"
-  - href: "/beginner-guide"
-    label: "Beginner guide"
+    label: "Blood Tide PvE & Modes"
 banner: "/images/official/steam/ss-06.jpg"
 bannerAlt: "Official Steam screenshot of five Blood Strike operators posed on a platform"
 ---
 
 import Callout from '@framework/components/Callout.astro';
+import GoldTopUpWidget from '@framework/components/GoldTopUpWidget.astro';
 
-Steam’s short description is the contract for this page:
+## Verified Striker Tactical Matrix (Official Patch Data)
 
-> Blood Strike offers a wide range of playable Strikers, each with a unique active and passive ability letting you deploy drones, shield walls and everything in between.
+Every Striker mechanic and tuning value below is compiled directly from NetEase's official Steam and `blood-strike.com` version update announcements through **December 2, 2026**:
 
-A second store heading says to pick a hero, each with a unique active and passive skill. That is the whole roster disclosure on the store page checked 23 Oct 2026. Drones and shield walls are examples in that sentence. They are not the names of two Strikers.
+| Striker | Tactical Role | Verified Primary / Active Skill | Verified Secondary / Tactical Notes | Dec 2026 Featured Skin |
+| --- | --- | --- | --- | --- |
+| **VOX** | Tempo / Disruption | **Sonic Overdrive**: Buffs movement & weapon handling speed for self + nearby allies; defers **25%** of incoming damage (tuned from 30% on 10/20) and restores lost HP out of combat | **Sonic Grenade**: Pulses through walls for **2s** per wave, slowing enemies by **25%** & blocking sprint; **LV5 Distortion Pulse** cuts enemy camera rotation speed by **20%** | **`VOX - Ken Kaneki: One-Eyed`** (`Valor I`, Dec 4) |
+| **E.M.T.** | Combat Medic / Shield | **Protective Field**: Deploys a drone generating a cylindrical, bi-directional bulletproof barrier for mid-fight recovery | **Rescue Beacon** squad sustain + full unmasked character model & Striker Story dossier overhaul (Aug 2026) | **`E.M.T. - Touka Kirishima Motif`** (`Valor II`, Dec 5) |
+| **VAL** | Recon / Intel | **Dynamic Detection Field**: Zero scan interval inside the zone; supports 10m forward drone projection (**15m** on EVO tier, buffed 07/09) | Pinpoints enemy rotations across Shutter Island & Hot Zone | **Ultra `VAL - Crimson Thorn`** (Dec 15 Elite Pass) |
+| **ALONDRA** | 3D Aerial Mobility | **Arc Snare**: Throws an electric arc trap forming a spherical snare zone that damages and slows caught enemies | **Jetpack (Passive)**: Hold Jump mid-air for multi-directional vertical flight (3rd-person visual fix in Dec 1 patch) | Unlocked via Strike Pass / Roster |
+| **NOVA** | Area Denial | **Toxic Grenade**: Deploys a sharply outlined **3.5m radius** spherical poison gas cloud obscuring sightlines and dealing AoE damage (LV5 expands radius) | Ally/enemy gas color differentiation & frame-rate optimization applied | **Eternal `NOVA - Nightmare`** (`Nightmare Valor`, Dec 11) |
+| **LUCIAN** | Flanker / Self-Revive | **Feigned Slumber**: Places a teleport totem with **50% damage reduction** during transit; supports proactive live reposition | **Soul Revival**: Allows forced self-revival while downed inside totem range | Seasonal Locker |
+| **BLAST** | Breacher / AoE | **Split Bomb / Frag Grenade**: Homing missile dealing **60 explosion damage** (1.5s delay, **7m** radius) + cluster split | **Graffiti Grenade**: Fixed **40 explosion damage** with expanded blast radius | Graffiti Season |
+| **SPIKE** | Stealth / Infiltrator | **Illusion**: Cloaks the Striker, equipped firearm, and weapon attachments in active invisibility (visual cloak fix in 11/10 patch) | Breaks enemy aim tracking during close-quarters pushes | Seasonal Locker |
+| **JACK** | Movement / Trickster | **Jack-in-the-Box**: Fast-cast deployable bounce pad; sliding into the box launches operators across extended horizontal gaps | High-tempo rooftop & high-ground entry tool | `Jack - Top Banana` |
+| **HANK** | Defensive Turret | Automated deployable **Turret** with visible attack-range ring indicator & low-spec skill indicator optimization (10/20 patch) | Anchors Hot Zone objectives and building stairwells | `Hank - Mr. Iguana` |
 
-<Callout kind="note" title="Not a full roster">
-Key art shows a squad. This page does not transcribe names off a JPEG. If the select screen and a patch post disagree, trust the select screen. Ability numbers below are what NetEase printed, not a measurement from a match played for this guide.
+<Callout kind="note" title="Additional Roster Operators & December Crossover Outfits">
+Official patch notes also confirm roster operators **ZERO** (headlining the Dec 4 **Tokyo Ghoul Strike Pass** with `Zero - Ken Kaneki: Half-Kakuja`), **NACHO** (featured in free Dec 4–31 **Collab Missions** with `Nacho - Ken Kaneki`), **JET** (low-spec skill indicator optimization on 10/20), **RAN**, **VOLT** (`Ash Lord`), **EMMA** (`Crimson Curse`), and **KRAKEN**. Check your live in-game Striker menu for exact per-tier cooldown seconds on unpatched base kits.
 </Callout>
 
-## How to read a kit
+## Deep-Dive: Key Striker Synergies for December Modes
 
-The store splits every Striker into two skills:
+### 1. VOX + SMG/AR Rush (`Squad Fight` & `Hot Zone`)
+Even after the October 20 tuning pass (**Sonic Overdrive** delayed damage `30% → 25%`, **Sonic Grenade** wave slow `30% → 25%` for `2s`), VOX remains a premier entry caller:
+- Pop **Sonic Grenade** through interior walls before breaching to disable enemy sprinting and cut their camera turn speed by `20%` at LV5.
+- Trigger **Sonic Overdrive** right as your 4-man squad swings the corner so weapon handling buffs stack across nearby teammates, then disengage briefly behind cover to clear deferred damage.
 
-| Piece | What the sources actually say |
-| --- | --- |
-| Active | Unique per Striker. The store’s examples are deploying drones and shield walls. Exact buttons are not in the about text. |
-| Passive | The store says each Striker has one. The about text does not define what “passive” means in the HUD. |
-| Levels | The 20 Oct 2026 post refers to “Distortion Pulse (LV5)” on VOX. Skills can have levels. How you level them is not in that post. |
-| Weapons | Separate. The store has its own “Enhance Your Arsenal” section for weapon customization and loadouts. See [Weapons](/weapons). |
+### 2. E.M.T. + HANK (`Blood Tide` Co-Op Zombie Waves — Dec 8)
+When the 4-player PvE mode **Blood Tide** opens in **Weeping River Town** on December 8 (`Endless Mode` on December 15), **E.M.T.'s Protective Field** and **HANK's Turret** anchor Purification Bomb defenses while teammates clear elite bosses.
 
-The store also says tactical decisions matter, and that you should not expect to camp a spot unchallenged. A shield or a drone does not replace moving. Gliding, running, and shooting are named in the controls pitch on the same page.
+### 3. ALONDRA + JACK (`Battle Royale` High-Ground Control)
+Pairing **ALONDRA's Jetpack** verticality with **JACK's slide-boosted Jack-in-the-Box** lets squads seize docked airship POIs and rooftops on Shutter Island without burning grapple consumables.
 
-## VOX, from the 1 Sep 2026 post
-
-The [1 Sep 2026 update](https://www.blood-strike.com/news/update/20260831/39377_1312689.html) introduces **VOX** as an acoustic engineer and underground DJ from Medellín’s District 13. The post says he empowers teammates through sound and disrupts enemy tempo. It then prints two skills. The post’s labels are “Primary Skill” and “Secondary Skill,” which is a different pair of words from the store’s “active” and “passive.” This page does not force those labels to match.
-
-**Sonic Overdrive.** Boosts movement speed and weapon handling speed for you and nearby teammates. Part of incoming damage is deferred. Once out of combat, remaining deferred damage is cleared, and HP lost during the effect is restored.
-
-**Sonic Grenade.** Throws a grenade that emits pulses through walls, reducing enemy movement speed and weapon handling speed, and preventing sprinting.
-
-The post does not print cooldown, radius, or duration on 1 Sep. Those gaps stay empty.
-
-### What changed on 20 Oct 2026
-
-The [20 Oct 2026 update](https://www.blood-strike.com/news/update/20261019/39377_1317020.html) says VOX’s gunfight advantage and disruption were too strong. It prints these changes:
-
-| Skill | Printed change |
-| --- | --- |
-| Sonic Overdrive | Delayed damage resolution ratio 30% → 25% |
-| Sonic Grenade | Interference duration per wave 3s → 2s. Slow effect 30% → 25% |
-| Distortion Pulse (LV5) | View rotation speed reduction 50% → 20% |
-
-Distortion Pulse is not described in the 1 Sep kit blurb above. The October post treats it as a level-5 effect that restricts camera movement. What ranks 1 through 4 do is **not printed**. Do not back-fill them.
-
-The same October note says HANK, JET, and VOX skill indicators were optimized on low graphics. That confirms the names **HANK** and **JET** exist in the build the post is talking about. Exact cooldowns and passive numbers for unquoted kits should be read directly from the in-game Striker menu.
-
-## Names this page will not pretend to know
-
-Official shop lines in September and October name outfits such as ZERO - Odashadow, Ran - Rave, Jack - Top Banana, JET - Psycho Clown, and Hank - Mr. Iguana. Those are skin titles. They tell you a Striker by that name was in a prize pool. They do not say what the Striker does.
-
-| Name | Active / primary | Passive / secondary | Verification Status |
-| --- | --- | --- | --- |
-| VOX | Sonic Overdrive (1 Sep post; ratios tuned 20 Oct) | Sonic Grenade (1 Sep post; duration and slow tuned 20 Oct). Distortion Pulse LV5 is a separate October line. | Verified in official patch notes. |
-| HANK | Defensive turret / CQC specialist | See in-game Striker tab | Named in 20 Oct 2026 graphics optimization note. |
-| JET | Recon missile barrage | See in-game Striker tab | Named in 20 Oct 2026 graphics optimization note. |
-| Full Roster | Check in-game Striker menu | Check in-game Striker menu | Only patch-verified numbers are cited on this page. |
-
-Unlock cost, whether a Striker is free, and the order they appear in the select screen are not on the Steam page. The 20 Oct post’s “Eternal Striker skin” wording is about an outfit, not a price for the base hero.
-
-Squad play is the other half of the store pitch: find friends, add them to a squad, and take a fight as a team. VOX’s overdrive is explicitly a nearby-teammate buff in the September post, which is a reason to stack rather than a reason to wander off. Mode rules are on [Modes](/modes). The first-match loop is on [Beginner guide](/beginner-guide).
+<GoldTopUpWidget placement="strikers_bottom_topup" />

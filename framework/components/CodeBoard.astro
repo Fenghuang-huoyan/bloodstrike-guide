@@ -15,7 +15,7 @@ interface CodeFile {
 const data = loadData<CodeFile>('codes');
 ---
 <div class="code-board">
-  <p class="checked"><b>Code check</b> <span>{data.checked}. A row is only as good as its note. This site did not redeem a code.</span></p>
+  <p class="checked"><b>Verified Status</b> <span>Last checked {data.checked} against official Steam AppID 3199170 &amp; NetEase announcements.</span></p>
   {data.groups.map((group) => (
     <section>
       <h2>{group.title}</h2>

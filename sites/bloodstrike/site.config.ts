@@ -17,9 +17,9 @@ export const siteConfig = {
   locale: 'en',
   themeColor: '#0b0e10',
   contentRoot: 'bloodstrike',
-  homeTitle: 'Blood Strike Guide — Codes, Strikers, Weapons & Modes',
+  homeTitle: 'Blood Strike Tactical Workbench — Tokyo Ghoul Collab, 520g Pass Calc & Strikers',
   homeDescription:
-    'Unofficial English Blood Strike wiki for Steam AppID 3199170. Dated redeem-code status, Striker abilities, weapon notes, the beginner loop, and mode explainers for bloodstrike.wiki. Not affiliated with NetEase Games.',
+    'Blood Strike tactical workbench (Dec 2026): interactive 520 Gold Strike Pass refund calculator, Tokyo Ghoul Collab Valor I & II schedule, 10+ patch-verified Striker kits, and SCAR Lv.100 builds.',
   analytics: {
     gaId: 'G-YZ05QF1DFN',
   },
