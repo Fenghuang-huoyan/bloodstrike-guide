@@ -1,38 +1,45 @@
 {
-  "checked": "25 Nov 2026",
+  "checked": "2 Dec 2026",
   "groups": [
     {
       "id": "active-rewards",
-      "title": "Active November 2026 Reward Channels & Code Status",
-      "intro": "Official Blood Strike updates (through the 10 Nov 2026 patch announcement) currently distribute free skins and Gold refunds directly via in-game event tabs and the Strike Pass rather than paste-in coupon strings:",
+      "title": "Active December 2026 Tokyo Ghoul Collab, Strike Pass & Code Status",
+      "intro": "Official Blood Strike updates (verified against the 1 Dec 2026 Tokyo Ghoul Collab & Version Update announcement) distribute free collab skins, Eternal blueprints, and 520 Gold refunds via in-game event tabs and Strike Passes rather than paste-in text strings:",
       "rows": [
         {
-          "code": "IN-GAME PASS",
-          "reward": "Up to 520 Gold Full Refund + Skins",
+          "code": "COLLAB MISSION",
+          "reward": "M4A1 - Half-Kakuja & Nacho - Ken Kaneki",
           "status": "placeholder",
-          "statusLabel": "Live Event (11/15–12/14)",
-          "note": "Graffiti Artist Strike Pass refunds up to 520 Gold upon reaching max pass level (verified in the 10 Nov 2026 official update)."
+          "statusLabel": "Tokyo Ghoul (12/04–12/31)",
+          "note": "Complete designated Tokyo Ghoul Collab Missions between Dec 4 and Dec 31 for a chance to claim limited collab items without a coupon string."
+        },
+        {
+          "code": "COLLAB PASS",
+          "reward": "M700 - Ken Kaneki & Zero - Half-Kakuja",
+          "status": "placeholder",
+          "statusLabel": "Starts 4 Dec 2026",
+          "note": "Tokyo Ghoul Strike Pass launches Dec 4 featuring M700 - Ken Kaneki, Zero - Ken Kaneki: Half-Kakuja, Playpal - Half-Kakuja, and Parachute - Ken Kaneki."
+        },
+        {
+          "code": "520 GOLD LOOP",
+          "reward": "Up to 520 Gold Full Refund + Ultra Skins",
+          "status": "placeholder",
+          "statusLabel": "11/15–12/14 & 12/15–01/14",
+          "note": "Both Graffiti Artist Strike Pass (through 12/14) and Crimson Crystal Night Strike Pass (12/15–01/14, G36 - Crimson Verdict & VAL - Crimson Thorn) refund 520 Gold at max level."
         },
         {
           "code": "IN-GAME EVENT",
-          "reward": "Free RPK Weapon Skin",
+          "reward": "Eternal Thompson - The Corrupted & Blood Tide",
           "status": "placeholder",
-          "statusLabel": "Starts 27 Nov 2026",
-          "note": "Match-play reward listed in the 10 Nov 2026 official calendar; claim directly inside the client event menu."
-        },
-        {
-          "code": "IN-GAME EVENT",
-          "reward": "Butterfly Knife Rally & Stamp Skin",
-          "status": "placeholder",
-          "statusLabel": "Live Now (From 11/19)",
-          "note": "Stamp-collection skin (11/19) and Butterfly Knife rally event (11/20) confirmed on blood-strike.com/news/."
+          "statusLabel": "Live Now & 8 Dec 2026",
+          "note": "Complete 15 Dark Matter Cabinet redemptions for Eternal Thompson - The Corrupted; 4-player PvE Zombie mode Blood Tide opens Dec 8 with daily Blood Crystal Tokens."
         },
         {
           "code": "NO PASTE CODE",
           "reward": "Redeem Coupon Status",
           "status": "placeholder",
           "statusLabel": "No Active String",
-          "note": "Checked 25 Nov 2026 across 74 official update posts & Steam AppID 3199170 news: NetEase has not issued an active paste-in text coupon this patch."
+          "note": "Checked 2 Dec 2026 against Steam AppID 3199170 & official 1 Dec 2026 patch notes: NetEase has not issued a universal paste-in text coupon for the Tokyo Ghoul patch."
         }
       ]
     }

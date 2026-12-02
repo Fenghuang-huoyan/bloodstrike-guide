@@ -63,9 +63,9 @@ export const siteConfig = {
     { href: '/privacy', label: 'Privacy' },
   ],
   version: {
-    label: 'Updated Nov 2026',
+    label: 'Updated 2 Dec 2026',
     detail:
-      'Verified against Steam AppID 3199170 store data, SteamCharts player telemetry, and NetEase official Blood Strike patch announcements.',
+      'Verified against Steam AppID 3199170 store data, 1 Dec 2026 Tokyo Ghoul Collab & Crimson Crystal Strike Pass patch notes, and official NetEase announcements.',
   },
   databases: [
     {
