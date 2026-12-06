@@ -1,5 +1,5 @@
 {
-  "checked": "2 Dec 2026",
+  "checked": "6 Dec 2026",
   "groups": [
     {
       "id": "active-rewards",
@@ -39,7 +39,7 @@
           "reward": "Redeem Coupon Status",
           "status": "placeholder",
           "statusLabel": "No Active String",
-          "note": "Checked 2 Dec 2026 against Steam AppID 3199170 & official 1 Dec 2026 patch notes: NetEase has not issued a universal paste-in text coupon for the Tokyo Ghoul patch."
+          "note": "Checked 6 Dec 2026 against Steam AppID 3199170 & official 1 Dec 2026 patch notes: NetEase has not issued a universal paste-in text coupon for the Tokyo Ghoul patch."
         }
       ]
     }

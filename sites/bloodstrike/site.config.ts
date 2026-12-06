@@ -47,6 +47,7 @@ export const siteConfig = {
     { href: '/modes', label: 'Modes' },
   ],
   moreNav: [
+    { href: '/strike-pass', label: '520g Strike Pass' },
     { href: '/beginner-guide', label: 'Beginner Guide' },
     { href: '/faq', label: 'FAQ' },
     { href: '/about', label: 'About' },
@@ -54,6 +55,7 @@ export const siteConfig = {
   ],
   footerNav: [
     { href: '/tokyo-ghoul-collab', label: 'Tokyo Ghoul Collab' },
+    { href: '/strike-pass', label: '520g Strike Pass' },
     { href: '/codes', label: 'Rewards & Codes' },
     { href: '/top-up', label: 'Gold Top-Up' },
     { href: '/strikers', label: 'Strikers' },
@@ -65,9 +67,9 @@ export const siteConfig = {
     { href: '/privacy', label: 'Privacy' },
   ],
   version: {
-    label: 'Updated 2 Dec 2026',
+    label: 'Updated 6 Dec 2026',
     detail:
-      'Verified against Steam AppID 3199170 store data, 1 Dec 2026 Tokyo Ghoul Collab & Crimson Crystal Strike Pass patch notes, and official NetEase announcements.',
+      'Verified against Steam AppID 3199170 store data, 1 Dec 2026 Tokyo Ghoul Collab, Dec 6 Soulblaze Stash & Dec 15 Crimson Crystal Night Strike Pass patch notes.',
   },
   databases: [
     {
