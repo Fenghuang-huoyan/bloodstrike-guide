@@ -51,12 +51,18 @@ const primaryHref = isAffiliate ? affUrl : monetizationConfig.officialSiteUrl;
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       Direct Global &amp; SEA Regions
     </li>
+    {isAffiliate && (
+      <li>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Auto First Top-Up Coupon (New Users)
+      </li>
+    )}
   </ul>
 
   <div class="topup-actions">
     {isAffiliate ? (
       <a class="topup-btn primary" href={primaryHref} target="_blank" rel="sponsored noopener" data-aff-partner="lootbar" data-aff-placement={placement}>
-        <span>Compare Blood Strike Gold Bundles on LootBar</span>
+        <span>Claim First Top-Up Coupon &amp; Compare Gold Bundles on LootBar</span>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
       </a>
     ) : (

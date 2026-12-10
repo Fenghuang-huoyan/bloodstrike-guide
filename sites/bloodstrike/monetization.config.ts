@@ -8,9 +8,9 @@
 export const monetizationConfig = {
   /** Official LootBar Blood Strike custom affiliate link (Account U1063120245, channel: dropcodex) */
   lootbarAffiliateUrl: 'https://www.lootbar.com/top-up/blood-strike?aff_short=dropcodex',
-  lootbarDiscountBadge: 'UID Direct Recharge — No Login Needed',
+  lootbarDiscountBadge: 'New Users: Auto First Top-Up Coupon · UID Only',
   officialSiteUrl: 'https://www.blood-strike.com/',
   steamStoreUrl: 'https://store.steampowered.com/app/3199170/Blood_Strike/',
   disclosure:
-    'Partner top-up links use UID-only delivery (never share your login password) and may earn this fan guide a small commission at no extra cost to you.',
+    'New LootBar accounts receive an automatic First Top-Up Discount Coupon at checkout. Partner top-up links use UID-only delivery (never share your login password) and may earn this fan guide a small commission at no extra cost to you.',
 };
