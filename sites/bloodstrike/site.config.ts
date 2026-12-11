@@ -41,13 +41,15 @@ export const siteConfig = {
   nav: [
     { href: '/tokyo-ghoul-collab', label: 'Tokyo Ghoul' },
     { href: '/codes', label: 'Rewards & Codes' },
+    { href: '/best-loadouts', label: 'Best Loadouts' },
+    { href: '/best-settings', label: 'Best Settings' },
     { href: '/top-up', label: 'Top-Up' },
-    { href: '/strikers', label: 'Strikers' },
     { href: '/weapons', label: 'Weapons' },
-    { href: '/modes', label: 'Modes' },
   ],
   moreNav: [
     { href: '/strike-pass', label: '520g Strike Pass' },
+    { href: '/strikers', label: 'Strikers' },
+    { href: '/modes', label: 'Modes' },
     { href: '/beginner-guide', label: 'Beginner Guide' },
     { href: '/faq', label: 'FAQ' },
     { href: '/about', label: 'About' },
@@ -56,6 +58,8 @@ export const siteConfig = {
   footerNav: [
     { href: '/tokyo-ghoul-collab', label: 'Tokyo Ghoul Collab' },
     { href: '/strike-pass', label: '520g Strike Pass' },
+    { href: '/best-loadouts', label: 'Best Loadouts' },
+    { href: '/best-settings', label: 'Best PC & Mobile Settings' },
     { href: '/codes', label: 'Rewards & Codes' },
     { href: '/top-up', label: 'Gold Top-Up' },
     { href: '/strikers', label: 'Strikers' },
@@ -67,7 +71,7 @@ export const siteConfig = {
     { href: '/privacy', label: 'Privacy' },
   ],
   version: {
-    label: 'Updated 6 Dec 2026',
+    label: 'Updated 11 Dec 2026',
     detail:
       'Verified against Steam AppID 3199170 store data, 1 Dec 2026 Tokyo Ghoul Collab, Dec 6 Soulblaze Stash & Dec 15 Crimson Crystal Night Strike Pass patch notes.',
   },

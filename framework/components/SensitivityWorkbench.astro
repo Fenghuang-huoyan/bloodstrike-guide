@@ -1,0 +1,307 @@
+---
+/**
+ * Interactive Blood Strike PC Mouse DPI & ADS Sensitivity Converter (Zero-NaN, 320px Safe).
+ */
+---
+<section class="sens-calc" aria-label="Blood Strike PC Sensitivity & eDPI Calculator">
+  <div class="calc-head">
+    <div class="calc-head-top">
+      <span class="calc-tag">
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+        PC Sensitivity &amp; eDPI Tuner
+      </span>
+      <div class="calc-presets" role="group" aria-label="Mouse DPI presets">
+        <button type="button" class="sens-chip" data-dpi-preset="400">400 DPI</button>
+        <button type="button" class="sens-chip is-active" data-dpi-preset="800">800 DPI (Pro Meta)</button>
+        <button type="button" class="sens-chip" data-dpi-preset="1200">1200 DPI</button>
+        <button type="button" class="sens-chip" data-dpi-preset="1600">1600 DPI</button>
+      </div>
+    </div>
+    <h3>Blood Strike PC Mouse Sensitivity &amp; Scope Ratio Calculator</h3>
+    <p>
+      Enter your hardware mouse DPI and combat role to compute balanced <strong>Hipfire, Red Dot ADS, 2x/4x Scope, and Sniper percentages</strong> tuned for low-recoil tracking in BR &amp; Squad Fight:
+    </p>
+  </div>
+
+  <div class="calc-grid">
+    <label class="calc-field" for="bs-mouse-dpi">
+      <span>Hardware Mouse DPI (200–6400)</span>
+      <input id="bs-mouse-dpi" type="number" inputmode="numeric" min="200" max="6400" step="50" value="800" />
+    </label>
+    <label class="calc-field" for="bs-aim-role">
+      <span>Primary Combat Role</span>
+      <select id="bs-aim-role">
+        <option value="ar" selected>Laser AR Tracking (SCAR / KAG-6 / AUG)</option>
+        <option value="smg">Aggressive SMG Push (MP7 / Bizon / P90)</option>
+        <option value="sniper">Precision Flick Sniper (Kar98k / M700)</option>
+      </select>
+    </label>
+    <label class="calc-field" for="bs-pad-size">
+      <span>Mousepad / Desk Space</span>
+      <select id="bs-pad-size">
+        <option value="large" selected>Large Pad (Arm + Wrist Hybrid)</option>
+        <option value="compact">Compact Desk (Wrist Aim +15%)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="calc-result" role="status" aria-live="polite" aria-atomic="true">
+    <div class="res-stat status-ok">
+      <span class="res-label">Standard Hipfire</span>
+      <strong id="bs-out-hip">38%</strong>
+    </div>
+    <div class="res-stat status-ok">
+      <span class="res-label">Red Dot / Holo ADS</span>
+      <strong id="bs-out-red">33%</strong>
+    </div>
+    <div class="res-stat">
+      <span class="res-label">2x / 3x / 4x Scope</span>
+      <strong id="bs-out-mid">27% / 23%</strong>
+    </div>
+    <div class="res-stat">
+      <span class="res-label">Sniper Scope (6x/8x)</span>
+      <strong id="bs-out-snip">20%</strong>
+    </div>
+  </div>
+
+  <div class="sens-footer">
+    <span id="bs-edpi-note" class="edpi-note">Effective Index: <strong>30,400</strong> (800 DPI × 38%) · Disable Windows "Enhance pointer precision"</span>
+    <button type="button" id="bs-copy-sens" class="copy-sens-btn">Copy Settings</button>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const dpiInput = document.getElementById('bs-mouse-dpi');
+    const roleSelect = document.getElementById('bs-aim-role');
+    const padSelect = document.getElementById('bs-pad-size');
+    const outHip = document.getElementById('bs-out-hip');
+    const outRed = document.getElementById('bs-out-red');
+    const outMid = document.getElementById('bs-out-mid');
+    const outSnip = document.getElementById('bs-out-snip');
+    const edpiNote = document.getElementById('bs-edpi-note');
+    const copyBtn = document.getElementById('bs-copy-sens');
+    const chips = document.querySelectorAll('[data-dpi-preset]');
+
+    function clamp(n, lo, hi) {
+      return Math.min(hi, Math.max(lo, Math.round(n)));
+    }
+
+    function compute() {
+      if (!dpiInput || !roleSelect || !padSelect) return;
+      const rawDpi = parseInt(dpiInput.value || '800', 10);
+      const dpi = Number.isFinite(rawDpi) ? Math.min(6400, Math.max(200, rawDpi)) : 800;
+      const role = roleSelect.value || 'ar';
+      const pad = padSelect.value || 'large';
+
+      // Baseline at 800 DPI: Hipfire 38%, scaled inversely by DPI with gentle damping so extreme DPIs stay playable
+      const scale = Math.pow(800 / dpi, 0.72);
+      const roleMult = role === 'smg' ? 1.12 : role === 'sniper' ? 0.88 : 1.0;
+      const padMult = pad === 'compact' ? 1.15 : 1.0;
+
+      const hip = clamp(38 * scale * roleMult * padMult, 8, 85);
+      const red = clamp(hip * 0.86, 6, 78);
+      const x2 = clamp(hip * 0.72, 5, 70);
+      const x4 = clamp(hip * 0.60, 5, 62);
+      const snip = clamp(hip * (role === 'sniper' ? 0.50 : 0.53), 4, 55);
+
+      outHip.textContent = hip + '%';
+      outRed.textContent = red + '%';
+      outMid.textContent = x2 + '% / ' + x4 + '%';
+      outSnip.textContent = snip + '%';
+
+      const idx = (dpi * hip).toLocaleString('en-US');
+      edpiNote.innerHTML =
+        'Effective Index: <strong>' + idx + '</strong> (' + dpi + ' DPI × ' + hip + '%) · Disable Windows "Enhance pointer precision"';
+
+      chips.forEach((btn) => {
+        btn.classList.toggle('is-active', parseInt(btn.getAttribute('data-dpi-preset') || '0', 10) === dpi);
+      });
+
+      return { dpi, hip, red, x2, x4, snip };
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', function () {
+        dpiInput.value = btn.getAttribute('data-dpi-preset') || '800';
+        compute();
+      });
+    });
+
+    [dpiInput, roleSelect, padSelect].forEach((el) => {
+      if (el) {
+        el.addEventListener('input', compute);
+        el.addEventListener('change', compute);
+      }
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        const r = compute();
+        if (!r) return;
+        const text =
+          'Blood Strike PC Sensitivity (' + r.dpi + ' DPI): Hipfire ' + r.hip + '% | Red Dot ADS ' + r.red +
+          '% | 2x/3x ' + r.x2 + '% | 4x ' + r.x4 + '% | Sniper ' + r.snip + '%';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = 'Copy Settings'; }, 1600);
+          });
+        }
+      });
+    }
+
+    compute();
+  })();
+</script>
+
+<style>
+  .sens-calc {
+    margin: 1.15rem 0 1.35rem;
+    padding: 1.05rem 1.1rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(225, 29, 72, 0.09) 0%, rgba(15, 20, 27, 0.96) 100%);
+    border: 1px solid rgba(244, 63, 94, 0.32);
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .calc-head-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+  .calc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    background: rgba(225, 29, 72, 0.16);
+    color: #fda4af;
+    border: 1px solid rgba(244, 63, 94, 0.3);
+  }
+  .calc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .sens-chip {
+    min-height: 2rem;
+    padding: 0.22rem 0.58rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .sens-chip.is-active {
+    background: #e11d48;
+    border-color: #f43f5e;
+    color: #ffffff;
+  }
+  .calc-head h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.08rem;
+    color: #ffffff;
+  }
+  .calc-head p {
+    margin: 0 0 0.9rem;
+    font-size: 0.87rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+    gap: 0.72rem;
+    margin-bottom: 0.9rem;
+  }
+  .calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    min-width: 0;
+  }
+  .calc-field input,
+  .calc-field select {
+    width: 100%;
+    min-height: 2.65rem;
+    box-sizing: border-box;
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    background: #080b10;
+    color: #f8fafc;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .calc-result {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+    gap: 0.6rem;
+  }
+  .res-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding: 0.65rem 0.78rem;
+    border-radius: 9px;
+    background: rgba(21, 27, 36, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-left: 3px solid #64748b;
+  }
+  .res-stat.status-ok {
+    border-left-color: #10b981;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .res-stat.status-ok strong {
+    color: #34d399;
+  }
+  .res-label {
+    font-size: 0.71rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+  }
+  .res-stat strong {
+    font-size: 1rem;
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
+  }
+  .sens-footer {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+  }
+  .edpi-note {
+    font-size: 0.77rem;
+    color: #cbd5e1;
+  }
+  .copy-sens-btn {
+    min-height: 2.15rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid #f43f5e;
+    background: #e11d48;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
