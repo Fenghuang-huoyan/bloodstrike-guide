@@ -47,6 +47,7 @@ export const siteConfig = {
     { href: '/weapons', label: 'Weapons' },
   ],
   moreNav: [
+    { href: '/best-smg', label: 'Best SMG Builds' },
     { href: '/strike-pass', label: '520g Strike Pass' },
     { href: '/strikers', label: 'Strikers' },
     { href: '/modes', label: 'Modes' },
@@ -59,6 +60,7 @@ export const siteConfig = {
     { href: '/tokyo-ghoul-collab', label: 'Tokyo Ghoul Collab' },
     { href: '/strike-pass', label: '520g Strike Pass' },
     { href: '/best-loadouts', label: 'Best Loadouts' },
+    { href: '/best-smg', label: 'Best SMG Builds' },
     { href: '/best-settings', label: 'Best PC & Mobile Settings' },
     { href: '/codes', label: 'Rewards & Codes' },
     { href: '/top-up', label: 'Gold Top-Up' },
@@ -71,9 +73,9 @@ export const siteConfig = {
     { href: '/privacy', label: 'Privacy' },
   ],
   version: {
-    label: 'Updated 11 Dec 2026',
+    label: 'Updated 15 Dec 2026',
     detail:
-      'Verified against Steam AppID 3199170 store data, 1 Dec 2026 Tokyo Ghoul Collab, Dec 6 Soulblaze Stash & Dec 15 Crimson Crystal Night Strike Pass patch notes.',
+      'Verified against Steam AppID 3199170 store data, Dec 15 2026 Version Update (Blood Tide Endless Mode + TPP Switch), Tokyo Ghoul Collab (Dec 4–31), and Crimson Crystal Night Strike Pass (Dec 15–Jan 14).',
   },
   databases: [
     {
