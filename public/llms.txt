@@ -1,0 +1,11 @@
+# Blood Strike Guide (bloodstrike.wiki)
+> Unofficial English Blood Strike tactical workbench: Dec 2026 weapon loadouts, SMG builds, sensitivity converter, 520 Gold Strike Pass refund calculator, and Blood Tide Endless PvE updates.
+
+## Key Tools & Guides
+- [Best Ranked Loadouts (Dec 2026)](https://bloodstrike.wiki/best-loadouts): SCAR Lv.100 50-Round High-Velocity Mag, KAG-6 Overheat Barrel, AUG, MP7, Bizon, and Kar98k builds.
+- [Best SMG Tier List & Builds](https://bloodstrike.wiki/best-smg): MP7 Heavy Trigger, Bizon 32-Round R.I.P. Drum, P90, UMP45, and Vector builds for Ranked BR, Squad Fight, and Blood Tide Endless.
+- [PC & Mobile Sensitivity Converter](https://bloodstrike.wiki/best-settings): 400–1600 DPI eDPI workbench, 144+ FPS settings, and mobile gyroscope matrix.
+- [520 Gold Strike Pass Calculator](https://bloodstrike.wiki/strike-pass): Self-refunding Strike Pass loop planner for Crimson Crystal Night (Dec 15–Jan 14).
+- [Rewards, Events & Redeem Code Status](https://bloodstrike.wiki/codes): Dec 15 Blood Tide Endless Mode, Tokyo Ghoul Collab (Dec 4–31), and code verification.
+- [Strikers Database](https://bloodstrike.wiki/strikers)
+- [Sitemap](https://bloodstrike.wiki/sitemap-index.xml)
